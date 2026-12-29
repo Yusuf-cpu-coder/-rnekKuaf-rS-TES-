@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nilay Kuaför, Yenişehir Mersin</title>
+<meta name="description" content="Yenişehir'de 2012'den beri kadın kuaförü. Kesim, boya, bakım, gelin saçı. WhatsApp'tan randevu alabilirsiniz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wall:#dde5e8;
+    --wall-dark:#c9d4d8;
+    --ink:#1e2733;
+    --ink-soft:#4b5866;
+    --paper:#fbfaf6;
+    --pen:#2a4da0;
+    --berry:#b8305f;
+    --tape:rgba(240,214,140,.7);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--wall);
+    color:var(--ink);
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-size:17px;
+    line-height:1.6;
+  }
+  a{color:inherit;}
+  :focus-visible{outline:3px solid var(--berry);outline-offset:3px;}
+  .hand{font-family:'Caveat',cursive;font-weight:500;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 6vw;}
+
+  /* ---------- header ---------- */
+  header{padding:22px 0;}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;}
+  .logo{font-weight:800;font-size:24px;text-decoration:none;letter-spacing:-0.02em;}
+  .logo small{font-family:'Caveat',cursive;font-size:22px;font-weight:500;color:var(--berry);margin-left:6px;}
+  nav{display:flex;gap:22px;flex-wrap:wrap;font-size:15.5px;}
+  nav a{text-decoration:none;color:var(--ink-soft);padding:4px 0;border-bottom:2px solid transparent;}
+  nav a:hover{color:var(--ink);border-bottom-color:var(--berry);}
+
+  /* ---------- hero ---------- */
+  .hero{padding:50px 0 90px;}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;}
+  .hero h1{
+    font-weight:800;
+    font-size:clamp(36px,5.2vw,64px);
+    line-height:1.04;
+    letter-spacing:-0.03em;
+    margin-bottom:22px;
+  }
+  .hero p.lead{max-width:44ch;color:var(--ink-soft);margin-bottom:12px;}
+  .hero .sign{font-size:30px;color:var(--pen);margin-bottom:30px;transform:rotate(-2deg);display:inline-block;}
+  .btns{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;
+    padding:14px 26px;
+    border-radius:999px;
+    text-decoration:none;
+    font-weight:700;
+    font-size:16px;
+    transition:transform .15s ease;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-main{background:var(--berry);color:#fff;}
+  .btn-main:hover{background:#9d2650;}
+  .btn-line{border:2px solid var(--ink);}
+  .btn-line:hover{background:var(--ink);color:var(--wall);}
+
+  /* appointment notebook */
+  .notebook{
+    background:
+      linear-gradient(90deg,transparent 52px,rgba(184,48,95,.45) 52px,rgba(184,48,95,.45) 54px,transparent 54px),
+      repeating-linear-gradient(180deg,var(--paper) 0 35px,#c8d3e6 35px 36px);
+    border-radius:4px 14px 14px 4px;
+    box-shadow:0 2px 0 #b9c3c7,0 18px 30px -14px rgba(30,39,51,.45);
+    padding:26px 26px 22px 72px;
+    transform:rotate(1.6deg);
+    position:relative;
+  }
+  .notebook::before{ /* spiral holes */
+    content:"";
+    position:absolute;left:14px;top:20px;bottom:20px;width:16px;
+    background:radial-gradient(circle,var(--wall) 0 5px,transparent 6px) 0 0/16px 38px repeat-y;
+  }
+  .nb-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;min-height:36px;}
+  .nb-head .date{font-size:30px;color:var(--pen);text-transform:capitalize;line-height:36px;}
+  .nb-head .state{font-size:14px;color:var(--ink-soft);}
+  .slot{display:flex;align-items:baseline;gap:14px;height:36px;line-height:36px;}
+  .slot time{font-weight:700;font-size:15px;width:46px;flex-shrink:0;}
+  .slot .who{font-family:'Caveat',cursive;font-size:25px;color:var(--pen);line-height:36px;}
+  .slot.past{opacity:.4;}
+  .slot.past .who{text-decoration:line-through;}
+  .slot a.free{
+    font-family:'Caveat',cursive;font-size:25px;font-weight:700;
+    color:var(--berry);text-decoration:none;
+    border-bottom:2px dashed var(--berry);line-height:28px;
+  }
+  .slot a.free:hover{background:rgba(184,48,95,.1);}
+  .nb-note{font-size:22px;color:var(--ink-soft);margin-top:8px;line-height:28px;}
+  .closed-note{font-size:28px;color:var(--pen);line-height:36px;padding-top:4px;}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 0;}
+  h2{font-weight:800;font-size:clamp(28px,3.6vw,42px);letter-spacing:-0.025em;line-height:1.1;margin-bottom:14px;}
+  .sub{color:var(--ink-soft);max-width:52ch;margin-bottom:38px;}
+
+  /* price sheet */
+  .prices{background:var(--wall-dark);}
+  .sheet{
+    background:var(--paper);
+    padding:38px 44px 34px;
+    max-width:780px;
+    box-shadow:0 14px 26px -16px rgba(30,39,51,.5);
+    position:relative;
+    transform:rotate(-.6deg);
+  }
+  .sheet::before,.sheet::after{
+    content:"";position:absolute;top:-12px;width:90px;height:26px;background:var(--tape);
+  }
+  .sheet::before{left:30px;transform:rotate(-5deg);}
+  .sheet::after{right:30px;transform:rotate(4deg);}
+  .sheet h2{margin-bottom:4px;}
+  .sheet .hand-note{font-size:26px;color:var(--pen);margin-bottom:22px;line-height:1.15;}
+  .row{display:flex;align-items:baseline;gap:10px;padding:7px 0;}
+  .row .name{flex-shrink:0;}
+  .row .dots{flex:1;border-bottom:2px dotted #b4bec2;transform:translateY(-4px);min-width:20px;}
+  .row .tl{font-weight:700;white-space:nowrap;}
+  .row .tl small{font-weight:400;color:var(--ink-soft);}
+  .row .extra{display:block;font-size:14px;color:var(--ink-soft);}
+  .sheet .foot{margin-top:20px;font-size:23px;color:var(--berry);line-height:1.2;}
+
+  /* about */
+  .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+  .about p{margin-bottom:16px;max-width:50ch;}
+  .about .signoff{font-size:34px;color:var(--pen);transform:rotate(-2deg);display:inline-block;margin-top:6px;}
+  .polaroids{position:relative;height:420px;}
+  .polaroid{
+    position:absolute;width:210px;background:#fff;padding:12px 12px 14px;
+    box-shadow:0 12px 22px -10px rgba(30,39,51,.55);
+  }
+  .polaroid .pic{height:190px;}
+  .polaroid p{font-family:'Caveat',cursive;font-size:22px;line-height:1.1;margin:10px 0 0;color:var(--ink);}
+  .polaroid:nth-child(1){left:0;top:10px;transform:rotate(-5deg);}
+  .polaroid:nth-child(1) .pic{background:linear-gradient(160deg,#c98a74,#8e4f48);}
+  .polaroid:nth-child(2){left:150px;top:150px;transform:rotate(3deg);z-index:2;}
+  .polaroid:nth-child(2) .pic{background:linear-gradient(160deg,#e8c9a0,#b98a5e);}
+  .polaroid:nth-child(3){left:40px;top:260px;transform:rotate(-2deg);width:190px;}
+  .polaroid:nth-child(3) .pic{background:linear-gradient(160deg,#6c7f93,#364559);height:150px;}
+
+  /* reviews */
+  .reviews{background:var(--wall-dark);}
+  .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;align-items:start;}
+  .note{padding:24px 22px 20px;box-shadow:0 10px 18px -12px rgba(30,39,51,.55);}
+  .note p{font-family:'Caveat',cursive;font-size:25px;line-height:1.2;margin-bottom:12px;}
+  .note span{font-size:14px;color:var(--ink-soft);}
+  .note:nth-child(1){background:#f6e9a8;transform:rotate(-1.8deg);}
+  .note:nth-child(2){background:#f4cfd6;transform:rotate(1.2deg);margin-top:26px;}
+  .note:nth-child(3){background:#cfe3d4;transform:rotate(-.8deg);margin-top:8px;}
+
+  /* contact */
+  .contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+  .contact h3{font-size:19px;margin-bottom:6px;}
+  .contact .block{margin-bottom:26px;}
+  .contact .block p{color:var(--ink-soft);}
+  .hours{border-collapse:collapse;}
+  .hours td{padding:3px 24px 3px 0;color:var(--ink-soft);}
+  .hours td:first-child{color:var(--ink);font-weight:500;}
+  #durum{display:inline-block;margin-top:10px;font-size:27px;line-height:1.1;color:var(--pen);}
+  .tip{font-size:26px;color:var(--berry);line-height:1.15;transform:rotate(-1.5deg);margin-top:14px;max-width:24ch;}
+
+  footer{padding:30px 0 50px;color:var(--ink-soft);font-size:14.5px;}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:2px solid var(--wall-dark);padding-top:22px;}
+
+  @media(max-width:860px){
+    .hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:1fr;gap:44px;}
+    .notes{grid-template-columns:1fr;}
+    .note:nth-child(n){margin-top:0;}
+    .sheet{padding:30px 22px 26px;}
+    .polaroids{height:400px;max-width:380px;}
+    nav{gap:16px;}
+  }
+  @media(max-width:480px){
+    .notebook{padding-left:62px;}
+    .row{flex-wrap:wrap;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .btn{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">Nilay Kuaför<small>Yenişehir</small></a>
+    <nav>
+      <a href="#fiyatlar">Fiyatlar</a>
+      <a href="#hakkimda">Nilay kim?</a>
+      <a href="#yorumlar">Yorumlar</a>
+      <a href="#iletisim">Nerede?</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Mahallenin kuaförü, on dört yıldır aynı dükkanda.</h1>
+      <p class="lead">Kesim, boya, bakım, gelin saçı. Önce ne istediğinizi dinlerim, saçınıza bakarım, sonra makası elime alırım. Aceleye getirmem.</p>
+      <div class="hand sign">Nilay</div>
+      <div class="btns">
+        <a class="btn btn-main" href="https://wa.me/905000000000?text=Merhaba%2C%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan randevu al</a>
+        <a class="btn btn-line" href="#fiyatlar">Fiyatlara bak</a>
+      </div>
+    </div>
+
+    <div class="notebook" aria-label="Bugünün randevu defteri">
+      <div class="nb-head">
+        <span class="hand date" id="nbTarih">Bugün</span>
+        <span class="state" id="nbDurum"></span>
+      </div>
+      <div id="slots"></div>
+      <div class="hand nb-note" id="nbNot">Boş yazan saate dokunun, WhatsApp'ta yazışalım.</div>
+    </div>
+  </div>
+</section>
+
+<section class="prices" id="fiyatlar">
+  <div class="wrap">
+    <div class="sheet">
+      <h2>Fiyat listesi</h2>
+      <div class="hand hand-note">Saç uzunluğuna ve yoğunluğuna göre değişir. Kesin fiyatı koltukta söylerim, sürpriz olmaz.</div>
+
+      <div class="row"><span class="name">Kadın saç kesimi</span><span class="dots"></span><span class="tl">450 TL</span></div>
+      <div class="row"><span class="name">Çocuk kesimi <small>(12 yaş altı)</small></span><span class="dots"></span><span class="tl">250 TL</span></div>
+      <div class="row"><span class="name">Fön</span><span class="dots"></span><span class="tl">250 TL</span></div>
+      <div class="row"><span class="name">Dip boyası</span><span class="dots"></span><span class="tl">900 TL</span></div>
+      <div class="row"><span class="name">Röfle / balyaj</span><span class="dots"></span><span class="tl"><small>başlayan</small> 1.800 TL</span></div>
+      <div class="row"><span class="name">Keratin bakımı</span><span class="dots"></span><span class="tl"><small>başlayan</small> 1.500 TL</span></div>
+      <div class="row"><span class="name">Bakım maskesi</span><span class="dots"></span><span class="tl">300 TL</span></div>
+      <div class="row"><span class="name">Gelin saçı <small>(prova dahil)</small></span><span class="dots"></span><span class="tl">3.500 TL</span></div>
+      <div class="row"><span class="name">Manikür</span><span class="dots"></span><span class="tl">300 TL</span></div>
+      <div class="row"><span class="name">Kaş alımı</span><span class="dots"></span><span class="tl">150 TL</span></div>
+
+      <div class="hand foot">Boyaya gelmeden önce saçınızı yıkamayın, bir gün önceden yıkamak yeter.</div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="hakkimda">
+  <div class="wrap">
+    <div>
+      <h2>Ben Nilay.</h2>
+      <p>On yedi yaşımda Tarsus'ta bir kuaförün yanında yer süpürerek başladım. İki yıl boyunca saça dokundurmadılar, sadece baktım. Şimdi düşününce en çok o iki yıldan öğrendim.</p>
+      <p>Bu dükkanı 2012'de açtım. Aynalar aynı, koltuklar aynı. Değişen tek şey, o zaman kesim yaptırdığım kızların şimdi kendi kızlarını getirmesi.</p>
+      <p>Saçınızın kaldırmayacağı bir işi yapmam. Boya için önce saçınıza bakarım, olmayacaksa "bugün olmaz" derim. Bazen bu, gelmenizi bir hafta ertelemek demek. Yine de doğrusu bu.</p>
+      <span class="hand signoff">görüşmek üzere, Nilay</span>
+    </div>
+    <div class="polaroids" aria-hidden="true">
+      <div class="polaroid"><div class="pic"></div><p>Gelin saçı, Mayıs</p></div>
+      <div class="polaroid"><div class="pic"></div><p>Balyaj sonrası, Ece</p></div>
+      <div class="polaroid"><div class="pic"></div><p>Dükkan, sabah ışığı</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="yorumlar">
+  <div class="wrap">
+    <h2>Defterime yazılanlar</h2>
+    <p class="sub">Müşterilerin bıraktığı notlardan üçü.</p>
+    <div class="notes">
+      <div class="note"><p>Düğün günü sabah altıda dükkanı açtı, kimseye bir şey demedi. Saçım gece yarısına kadar durdu.</p><span>Esra, Yenişehir</span></div>
+      <div class="note"><p>Boyadan önce iki kere vazgeçirdi beni, saçım yanacak dedi. İyi ki dinledim.</p><span>Dilek hanım</span></div>
+      <div class="note"><p>Kızımın ilk kesimiydi, hiç ağlamadı. Bunu yazmam lazımdı.</p><span>Hatice</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="iletisim">
+  <div class="wrap">
+    <div>
+      <h2>Nerede?</h2>
+      <div class="block">
+        <h3>Adres</h3>
+        <p>Çınar Sokak No: 14/B<br>Yenişehir, Mersin</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=Yenişehir+Mersin+kuaför" target="_blank" rel="noopener">Google Haritalar'da aç</a></p>
+        <div class="hand tip">Eczanenin yanındaki yeşil kapı. Zil bozuk, kapıyı itin.</div>
+      </div>
+    </div>
+    <div>
+      <div class="block">
+        <h3>Çalışma saatleri</h3>
+        <table class="hours">
+          <tr><td>Pazartesi - Cumartesi</td><td>09:30 - 19:00</td></tr>
+          <tr><td>Pazar</td><td>Kapalı</td></tr>
+        </table>
+        <span class="hand" id="durum"></span>
+      </div>
+      <div class="block">
+        <h3>Randevu</h3>
+        <p>En rahat yol WhatsApp. Telefona çoğu zaman bakamam, elim saçta oluyor.</p>
+        <p style="margin-top:12px;"><a class="btn btn-main" href="https://wa.me/905000000000?text=Merhaba%2C%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan yaz</a></p>
+        <p style="margin-top:14px;">Telefon: <a href="tel:+905000000000">0500 000 00 00</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Nilay Kuaför, Yenişehir, Mersin</span>
+    <span>Instagram: @nilaykuafor</span>
+  </div>
+</footer>
+
+<script>
+  var TEL = '905000000000';
+  var ACILIS = 9.5, KAPANIS = 19;
+  var saatler = ['09:30','11:00','12:30','14:00','15:30','17:00','18:00'];
+  var dolu = { '09:30':'Gül hanım', '12:30':'Selin (boya)', '15:30':'Ayten teyze', '18:00':'Merve' };
+
+  var simdi = new Date();
+  var gun = simdi.getDay();
+  var dakikaSimdi = simdi.getHours() * 60 + simdi.getMinutes();
+
+  document.getElementById('nbTarih').textContent =
+    simdi.toLocaleDateString('tr-TR', { weekday:'long', day:'numeric', month:'long' });
+
+  var slotsEl = document.getElementById('slots');
+  var nbDurum = document.getElementById('nbDurum');
+  var nbNot = document.getElementById('nbNot');
+  var durum = document.getElementById('durum');
+
+  function slotDakika(s){ var p = s.split(':'); return (+p[0]) * 60 + (+p[1]); }
+
+  if (gun === 0) {
+    nbDurum.textContent = 'kapalı';
+    slotsEl.innerHTML = '<div class="hand closed-note">Bugün pazar, dinleniyoruz.<br>Pazartesi 09:30\'da buradayım.</div>';
+    nbNot.style.display = 'none';
+    durum.textContent = 'Bugün kapalıyız, pazartesi 09:30\'da görüşürüz.';
+  } else {
+    var acik = dakikaSimdi >= ACILIS * 60 && dakikaSimdi < KAPANIS * 60;
+    nbDurum.textContent = acik ? 'şu an açığız' : 'şu an kapalı';
+    durum.textContent = acik ? 'Şu an açığız, uğrayabilirsiniz.' : 'Şu an kapalıyız. Yarın 09:30\'da buradayız.';
+
+    saatler.forEach(function(t){
+      var row = document.createElement('div');
+      row.className = 'slot';
+      var time = document.createElement('time');
+      time.textContent = t;
+      row.appendChild(time);
+
+      var gecti = slotDakika(t) < dakikaSimdi;
+      if (gecti) row.classList.add('past');
+
+      if (dolu[t] || gecti) {
+        var who = document.createElement('span');
+        who.className = 'who';
+        who.textContent = dolu[t] || '';
+        row.appendChild(who);
+      } else {
+        var a = document.createElement('a');
+        a.className = 'free';
+        a.textContent = 'boş';
+        a.href = 'https://wa.me/' + TEL + '?text=' +
+          encodeURIComponent('Merhaba, bugün saat ' + t + ' için randevu almak istiyorum.');
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.setAttribute('aria-label', t + ' saati için WhatsApp\'tan randevu iste');
+        row.appendChild(a);
+      }
+      slotsEl.appendChild(row);
+    });
+  }
+</script>
+
+</body>
+</html>
